@@ -8,8 +8,8 @@
   
   <properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<sonar.organization>e60511U</sonar.organization>
-    	<sonar.projectKey>e60511u</sonar.projectKey>
+		<sonar.organization>e60511u</sonar.organization>
+    	<sonar.projectKey>e60511u_BUT3_QUALDEV_GROUP6</sonar.projectKey>
     	<sonar.host.url>https://sonarcloud.io</sonar.host.url>
     	<sonar.sourceEncoding>UTF-8</sonar.sourceEncoding>
     	<sonar.qualitygate.wait>true</sonar.qualitygate.wait>
