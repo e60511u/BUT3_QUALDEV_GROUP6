@@ -59,4 +59,12 @@ public class TestAspirateur {
         Aspirateur aspirateur = new Aspirateur(5, 5, 1, 1, NORTH);
         assertTrue(aspirateur.getStrategieDeplacement() instanceof DeplacementStandard);
     }
+
+    @Test
+    public void descriptionTextuelle() {
+        Aspirateur aspirateur = new Aspirateur(5, 5, 2, 3, EAST);
+
+        assertTrue(aspirateur.toString().contains("X = 2"));
+        assertTrue(aspirateur.toString().contains("Y = 3"));
+    }
 }

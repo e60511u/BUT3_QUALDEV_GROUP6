@@ -26,6 +26,14 @@ public class TestDirection {
     }
 
     @Test
+    public void codesDesDirections() {
+        assertEquals("N", NORTH.getCode());
+        assertEquals("E", EAST.getCode());
+        assertEquals("S", SOUTH.getCode());
+        assertEquals("W", WEST.getCode());
+    }
+
+    @Test
     public void rotationComplete() {
         for (EDirection direction : EDirection.values()) {
             assertEquals(direction, direction.tourner(4));
