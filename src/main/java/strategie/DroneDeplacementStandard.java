@@ -3,9 +3,7 @@ package strategie;
 import enumerations.EDeplacement;
 import enumerations.EDirection;
 import exceptions.DeplacementException;
-import modele.Case;
 import modele.Drone;
-import modele.Position3D;
 import interfaces.IRobot;
 
 public class DroneDeplacementStandard implements StrategieDeplacement {
@@ -53,23 +51,7 @@ public class DroneDeplacementStandard implements StrategieDeplacement {
     private static void avancer(Drone drone) throws DeplacementException {
         EDirection sens = drone.getSens();
         if (sens == null) throw new IllegalArgumentException("Orientation absente");
-        Case pos = drone.getCaseFinale();
-        int x = pos.getX(), y = pos.getY(), z = drone.getAltitude();
-
-        int nx = x, ny = y, nz = z;
-        switch (sens) {
-            case NORTH: ny = y - 1; break;
-            case EAST:  nx = x + 1; break;
-            case SOUTH: ny = y + 1; break;
-            case WEST:  nx = x - 1; break;
-        }
-
-        if (!drone.estDansLesLimites(nx, ny, nz))
-            throw new DeplacementException("D�placement Impossible !");
-
-        Case nouvelleCase = new Case(nx, ny);
-        drone.setCaseFinale(nouvelleCase);
-        drone.setAltitude(nz);
+        drone.deplacerHorizontal(sens.getDeltaX(), sens.getDeltaY());
     }
 
     private static void tournerGauche(Drone drone) {

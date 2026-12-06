@@ -1,9 +1,9 @@
 package modele;
 
 import enumerations.EDirection;
+import exceptions.DeplacementException;
 import interfaces.IRobotStrategie;
 import strategie.StrategieDeplacement;
-import modele.Position3D;
 
 public class Drone implements IRobotStrategie {
 
@@ -19,6 +19,15 @@ public class Drone implements IRobotStrategie {
     public Drone(int lignes, int colonnes, int hauteur, int posX, int posY, int zInit,
                  EDirection sens, StrategieDeplacement strategieDeplacement,
                  int altitudeMax, int altitudeMin) {
+        if (altitudeMin < 0 || altitudeMax < altitudeMin) {
+            throw new IllegalArgumentException("Les altitudes sont invalides");
+        }
+        if (altitudeMax > hauteur) {
+            throw new IllegalArgumentException("L'altitude maximale depasse la grille");
+        }
+        if (zInit < altitudeMin || zInit > altitudeMax) {
+            throw new IllegalArgumentException("L'altitude initiale est invalide");
+        }
         this.altitude = zInit;
         this.altitudeMax = altitudeMax;
         this.altitudeMin = altitudeMin;
@@ -26,7 +35,7 @@ public class Drone implements IRobotStrategie {
         this.strategieDeplacement = strategieDeplacement;
         this.grille = new Grille3D(lignes, colonnes, hauteur);
         this.positionDepart = new Position3D(posX, posY, zInit);
-        this.caseFinale = new Case(posX, posY);
+        this.caseFinale = this.grille.getCase(posX, posY);
     }
 
     @Override
@@ -62,7 +71,54 @@ public class Drone implements IRobotStrategie {
 
     public Position3D getPositionDepart() { return positionDepart; }
 
-    public void decoller() { if (altitude < altitudeMax) altitude = altitudeMax; }
+    public void decoller() {
+        if (altitude <= altitudeMin) {
+            altitude = altitudeMax;
+        }
+    }
+
+    public void deplacerHorizontal(int deltaX, int deltaY) throws DeplacementException {
+        int x = caseFinale.getX() + deltaX;
+        int y = caseFinale.getY() + deltaY;
+        if (!estDansLesLimites(x, y, altitude)) {
+            throw new DeplacementException("Deplacement Impossible !");
+        }
+        caseFinale = new Case(x, y);
+    }
+
+    public void deplacerVertical(int deltaZ) throws DeplacementException {
+        int z = altitude + deltaZ;
+        if (z < altitudeMin || z > altitudeMax
+                || !estDansLesLimites(caseFinale.getX(), caseFinale.getY(), z)) {
+            throw new DeplacementException("Deplacement Impossible !");
+        }
+        altitude = z;
+    }
+
+    public void monter(int pas) throws DeplacementException {
+        if (pas <= 0) {
+            throw new IllegalArgumentException("Le pas doit etre positif");
+        }
+        deplacerVertical(pas);
+    }
+
+    public void descendre(int pas) throws DeplacementException {
+        if (pas <= 0) {
+            throw new IllegalArgumentException("Le pas doit etre positif");
+        }
+        deplacerVertical(-pas);
+    }
+
+    public void deplacerDiagonal(int deltaX, int deltaY, int deltaZ) throws DeplacementException {
+        int x = caseFinale.getX() + deltaX;
+        int y = caseFinale.getY() + deltaY;
+        int z = altitude + deltaZ;
+        if (z < altitudeMin || z > altitudeMax || !estDansLesLimites(x, y, z)) {
+            throw new DeplacementException("Deplacement Impossible !");
+        }
+        caseFinale = new Case(x, y);
+        altitude = z;
+    }
 
     public void atterrir() { if (altitude > altitudeMin) altitude = altitudeMin; }
 
