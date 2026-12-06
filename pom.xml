@@ -1,17 +1,67 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.iut.metz</groupId>
+  <artifactId>Robot</artifactId>
+  <version>1.0.1</version>
+  <name>Robot</name>
+  <description>Application Robot</description>
+  
+  <properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<sonar.organization>e60511u</sonar.organization>
+    	<sonar.projectKey>e60511u_BUT3_QUALDEV_GROUP6</sonar.projectKey>
+    	<sonar.host.url>https://sonarcloud.io</sonar.host.url>
+    	<sonar.sourceEncoding>UTF-8</sonar.sourceEncoding>
+    	<sonar.qualitygate.wait>true</sonar.qualitygate.wait>
+	</properties>
 
-    <groupId>fr.iutmetz.info</groupId>
-    <artifactId>tp1</artifactId>
-    <version>1.0-SNAPSHOT</version>
+	<dependencies>
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.4</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-all</artifactId>
+			<version>1.10.19</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
 
-    <properties>
-        <maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
-
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.8.1</version>
+				<configuration>
+					<source>1.8</source>
+					<target>1.8</target>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+    			<artifactId>jacoco-maven-plugin</artifactId>
+    			<version>0.8.13</version>
+    			<executions>
+    			    <execution>
+    			        <id>prepare-agent</id>
+    			        <goals>
+    			            <goal>prepare-agent</goal>
+    			        </goals>
+    			    </execution>
+    			    <execution>
+    			        <id>report</id>
+    			        <phase>verify</phase>
+    			        <goals>
+    			            <goal>report</goal>
+    			        </goals>
+    			    </execution>
+    			</executions>
+			</plugin>
+		</plugins>
+	</build>
+  
 </project>
