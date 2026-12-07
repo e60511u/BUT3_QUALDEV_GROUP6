@@ -120,47 +120,27 @@ public class Drone implements IRobotStrategie {
         altitude = z;
     }
 
-    public void deplacerHorizontal(int deltaX, int deltaY) throws DeplacementException {
-        int x = caseFinale.getX() + deltaX;
-        int y = caseFinale.getY() + deltaY;
-        if (!estDansLesLimites(x, y, altitude)) {
+    public boolean estPositionValide(Position3D position) {
+        return position != null
+                && position.getZ() >= altitudeMin
+                && position.getZ() <= altitudeMax
+                && estDansLesLimites(position.getX(), position.getY(), position.getZ());
+    }
+
+    public void deplacerVers(Position3D cible) throws DeplacementException {
+        if (cible == null) {
+            throw new IllegalArgumentException("La position cible est obligatoire");
+        }
+        if (!estPositionValide(cible)) {
             throw new DeplacementException("Deplacement Impossible !");
         }
-        caseFinale = new Case(x, y);
+        deplacerDiagonal(cible.getX() - caseFinale.getX(),
+                cible.getY() - caseFinale.getY(),
+                cible.getZ() - altitude);
     }
 
-    public void deplacerVertical(int deltaZ) throws DeplacementException {
-        int z = altitude + deltaZ;
-        if (z < altitudeMin || z > altitudeMax
-                || !estDansLesLimites(caseFinale.getX(), caseFinale.getY(), z)) {
-            throw new DeplacementException("Deplacement Impossible !");
-        }
-        altitude = z;
-    }
-
-    public void monter(int pas) throws DeplacementException {
-        if (pas <= 0) {
-            throw new IllegalArgumentException("Le pas doit etre positif");
-        }
-        deplacerVertical(pas);
-    }
-
-    public void descendre(int pas) throws DeplacementException {
-        if (pas <= 0) {
-            throw new IllegalArgumentException("Le pas doit etre positif");
-        }
-        deplacerVertical(-pas);
-    }
-
-    public void deplacerDiagonal(int deltaX, int deltaY, int deltaZ) throws DeplacementException {
-        int x = caseFinale.getX() + deltaX;
-        int y = caseFinale.getY() + deltaY;
-        int z = altitude + deltaZ;
-        if (z < altitudeMin || z > altitudeMax || !estDansLesLimites(x, y, z)) {
-            throw new DeplacementException("Deplacement Impossible !");
-        }
-        caseFinale = new Case(x, y);
-        altitude = z;
+    public void deplacerVers(int x, int y, int z) throws DeplacementException {
+        deplacerVers(new Position3D(x, y, z));
     }
 
     public Position3D getPosition() {
@@ -183,9 +163,6 @@ public class Drone implements IRobotStrategie {
     }
 
     public boolean estDansLesLimites(int x, int y, int z) {
-        if (grille instanceof Grille3D) {
-            return ((Grille3D) grille).estDansLaGrille3D(x, y, z);
-        }
-        return false;
+        return ((Grille3D) grille).estDansLaGrille3D(x, y, z);
     }
 }

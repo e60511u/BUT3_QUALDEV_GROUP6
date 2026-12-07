@@ -104,6 +104,26 @@ public class TestTondeuse {
         new Tondeuse(5, 5, 1, 1, NORTH, null);
     }
 
+    @Test(expected = IllegalArgumentException.class)
+    public void testChangementVersModeNullInterdit() {
+        new Tondeuse(5, 5, 1, 1, NORTH).setModeDeplacement(null);
+    }
+
+    @Test
+    public void testCaseDepartEtDescription() {
+        Tondeuse tondeuse = new Tondeuse(5, 5, 2, 3, NORTH);
+
+        assertEquals(2, tondeuse.getCaseDepart().getX());
+        assertEquals(3, tondeuse.getCaseDepart().getY());
+        assertTrue(tondeuse.toString().contains("X = 2"));
+        assertTrue(tondeuse.toString().contains("Y = 3"));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testGestionnaireSansRobotInterdit() {
+        new RobotManager(null);
+    }
+
     private static void assertPosition(Tondeuse robot, int x, int y, enumerations.EDirection direction) {
         assertEquals(x, robot.getCaseFinale().getX());
         assertEquals(y, robot.getCaseFinale().getY());
